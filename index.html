@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Promptati Pro - أداة متقدمة لإنشاء برومبتات احترافية للذكاء الاصطناعي مع دعم كامل للغة العربية. صمم صورًا مذهلة بجودة عالية مع واجهة مستخدم عربية سهلة ومميزة.">
+    <meta name="keywords" content="برومبت, ذكاء اصطناعي, تصميم صور, Midjourney, DALL-E, Stable Diffusion, نص عربي, أداة تصميم, Hassan Star">
+    <title>Promptati Pro | صانع برومبت احترافي للذكاء الاصطناعي | Hassan Star</title>
+    
+    <!-- الخطوط والأيقونات -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;700&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        heading: ['Rubik', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            500: '#8b5cf6', // Violet
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            accent: '#10b981', // Emerald
+                            accent2: '#3b82f6', // Blue
+                            danger: '#ef4444', // Red
+                            warning: '#f59e0b', // Amber
+                            info: '#3b82f6', // Blue
+                            success: '#10b981' // Green
+                        },
+                        dark: {
+                            950: '#0a0a15',
+                            900: '#0f172a',
+                            850: '#131e32',
+                            800: '#1e293b'
+                        },
+                        light: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.4s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 32px rgba(0, 0, 0, 0.2)',
+                        'glass-md': '0 8px 48px rgba(0, 0, 0, 0.25)',
+                        'glass-lg': '0 16px 64px rgba(0, 0, 0, 0.3)',
+                        'brand-glow': '0 0 15px rgba(139, 92, 246, 0.4)',
+                        'accent-glow': '0 0 15px rgba(16, 185, 129, 0.4)'
+                    },
+                    backdropBlur: {
+                        'glass': '16px',
+                        'glass-md': '24px'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Design System: Advanced Glassmorphism */
+        :root {
+            --glass-bg: rgba(30, 41, 59, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --input-bg: rgba(30, 41, 59, 0.7);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-accent: #a5b4fc;
+        }
+
+        [data-theme="dark"] {
+            --glass-bg: rgba(15, 23, 42, 0.7);
+            --glass-border: rgba(165, 180, 252, 0.1);
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --input-bg: rgba(45, 55, 72, 0.8);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --text-accent: #8b5cf6;
+        }
+
+        [data-theme="light"] {
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --input-bg: rgba(248, 250, 252, 0.9);
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-accent: #7c3aed;
+        }
+
+        body[data-theme="dark"] {
+            background-color: #0a0a15;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%);
+        }
+
+        body[data-theme="light"] {
+            background-color: #f0f4ff;
+            background-image: 
+                radial-gradient(at 20% 30%, hsla(230, 40%, 90%, 1) 0, transparent 50%), 
+                radial-gradient(at 80% 20%, hsla(260, 50%, 95%, 1) 0, transparent 50%);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(139, 92, 246, 0.3);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            display: block;
+            transition: color 0.2s ease;
+        }
+
+        [data-theme="dark"] .input-group label:hover {
+            color: #a5b4fc;
+        }
+
+        [data-theme="light"] .input-group label:hover {
+            color: #7c3aed;
+        }
+
+        .input-field {
+            background: var(--input-bg);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            border-radius: 0.75rem;
+        }
+
+        .input-field:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+            outline: none;
+        }
+
+        [data-theme="light"] .input-field {
+            background: rgba(241, 245, 249, 0.8);
+            border-color: rgba(148, 163, 184, 0.3);
+        }
+
+        [data-theme="light"] .input-field:focus {
+            border-color: #7c3aed;
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { 
+            background: rgba(30, 41, 59, 0.1); 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb { 
+            background: rgba(139, 92, 246, 0.5); 
+            border-radius: 10px;
+            transition: background 0.2s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background: rgba(139, 92, 246, 0.7); 
+        }
+
+        [data-theme="light"] ::-webkit-scrollbar-track { background: rgba(203, 213, 225, 0.1); }
+        [data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(124, 58, 237, 0.5); }
+        [data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(124, 58, 237, 0.7); }
+
+        /* Live Preview Box Style */
+        .preview-box {
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px dashed rgba(139, 92, 246, 0.4);
+            border-radius: 0.75rem;
+            min-height: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .preview-box:hover {
+            border-color: rgba(139, 92, 246, 0.7);
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        /* Template Buttons */
+        .template-btn {
+            transition: all 0.3s ease;
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+
+        .template-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .template-btn i {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .template-btn:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Hero Section Gradient */
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(24, 24, 47, 0.2), rgba(139, 92, 246, 0.1));
+            border-radius: 1.5rem;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        [data-theme="light"] .hero-gradient {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(241, 245, 249, 0.5), rgba(124, 58, 237, 0.08));
+            border-color: rgba(124, 58, 237, 0.2);
+        }
+
+        /* Switch Toggle */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #1e293b;
+            transition: .4s;
+            border-radius: 28px;
+            border: 1px solid #334155;
+        }
+
+        [data-theme="light"] .slider {
+            background-color: #e2e8f0;
+            border-color: #cbd5e1;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 3px;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        [data-theme="light"] .slider:before {
+            background-color: #94a3b8;
+        }
+
+        input:checked + .slider {
+            background-color: #1e293b;
+            border-color: #8b5cf6;
+        }
+
+        [data-theme="light"] input:checked + .slider {
+            background-color: #f8fafc;
+            border-color: #7c3aed;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+            background-color: #8b5cf6;
+            box-shadow: 0 2px 6px rgba(139, 92, 246, 0.4);
+        }
+
+        [data-theme="light"] input:checked + .slider:before {
+            background-color: #7c3aed;
+            box-shadow: 0 2px 6px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Theme Animation */
+        @keyframes themeChange {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(0.98); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .theme-animate {
+            animation: themeChange 0.5s ease;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Button Hover Effects */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow:hover::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            transform: rotate(30deg);
+            transition: all 0.6s;
+        }
+
+        .btn-glow:hover::after {
+            left: 120%;
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 768px) {
+            .grid-cols-mobile {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .hero-gradient {
+                border-radius: 1rem;
+            }
+            
+            .template-btn {
+                min-height: 80px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .glass-card {
+                border-radius: 1rem !important;
+            }
+            
+            .preview-box {
+                min-height: 120px;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-gradient-to-b from-dark-900 to-dark-950" data-theme="dark">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 glass-card border-b border-white/10 h-16 flex items-center backdrop-blur-xl">
+        <div class="w-full max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center shadow-lg shadow-violet-500/20 border border-white/20">
+                    <i class="fa-solid fa-wand-magic-sparkles text-white text-lg"></i>
+                </div>
+                <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-fuchsia-500 font-heading">
+                    Promptati <span class="text-white/80 font-light">Pro</span>
+                </h1>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="text-xs text-slate-300 bg-slate-800/60 px-3 py-1 rounded-full border border-slate-700/50">
+                        الإصدار الاحترافي v3.0
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-yellow-400 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                        </span>
+                        <span class="text-xs text-amber-300 font-medium">Hassan Star</span>
+                    </div>
+                </div>
+                
+                <!-- Theme Toggle -->
+                <div class="switch">
+                    <input type="checkbox" id="themeToggle" class="theme-toggle">
+                    <label for="themeToggle" class="slider flex items-center justify-center">
+                        <i class="fa-solid fa-moon text-xs text-yellow-200 absolute left-1.5 transition-opacity duration-300 opacity-100 dark:opacity-0"></i>
+                        <i class="fa-solid fa-sun text-xs text-amber-400 absolute right-1.5 transition-opacity duration-300 opacity-0 dark:opacity-100"></i>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-6 px-4 max-w-7xl mx-auto w-full">
+        <div class="hero-gradient p-5 rounded-2xl glass-card border border-violet-500/20 animate-fade-in">
+            <div class="text-center">
+                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2 font-heading">
+                    <span class="bg-gradient-to-r from-violet-400 to-fuchsia-500 bg-clip-text text-transparent">أداة متقدمة</span> لإنشاء برومبتات الذكاء الاصطناعي
+                </h2>
+                <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-6">
+                    صمم صورًا مذهلة بجودة عالية مع دعم كامل للغة العربية. واجهة سهلة واحترافية لتوليد أفضل النتائج من نماذج الذكاء الاصطناعي.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="px-3 py-1 bg-violet-500/20 text-violet-300 rounded-full text-sm border border-violet-500/30">يدعم Midjourney</span>
+                    <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 rounded-full text-sm border border-emerald-500/30">يدعم DALL-E</span>
+                    <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm border border-blue-500/30">يدعم Stable Diffusion</span>
+                    <span class="px-3 py-1 bg-amber-500/20 text-amber-300 rounded-full text-sm border border-amber-500/30">الغة عربية كاملة</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4 md:p-6 max-w-[1600px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- LEFT COLUMN: INPUTS (The Dashboard) -->
+        <div class="lg:col-span-7 space-y-6">
+            
+            <!-- 1. Templates (القوالب الجاهزة) -->
+            <div class="glass-card rounded-2xl p-5 animate-fade-in">
+                <div class="flex items-center gap-2 mb-4 text-violet-300">
+                    <i class="fa-solid fa-layer-group ml-1"></i>
+                    <h2 class="font-bold text-lg font-heading">القوالب الجاهزة الاحترافية</h2>
+                    <span class="text-xs bg-violet-500/20 text-violet-300 px-2 py-0.5 rounded-full">12 قالب</span>
+                </div>
+                <p class="text-slate-400 text-sm mb-4">اختر قالبًا مناسبًا لاحتياجاتك وستتم تعبئة الحقول تلقائيًا</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                    <button onclick="applyTemplate('flash_sale')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-amber-500 hover:bg-amber-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-bolt text-amber-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">خصم سريع</span>
+                    </button>
+                    <button onclick="applyTemplate('product_launch')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-blue-500 hover:bg-blue-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-regular fa-gem text-blue-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">إطلاق منتج</span>
+                    </button>
+                    <button onclick="applyTemplate('fb_post')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-indigo-500 hover:bg-indigo-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-brands fa-facebook-f text-indigo-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">منشور فيسبوك</span>
+                    </button>
+                    <button onclick="applyTemplate('ad_product')" class="template-btn p-3 rounded-xl bg-violet-600/20 border border-violet-500/50 hover:border-violet-400 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-violet-500/30 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-box-open text-violet-300 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center text-violet-200">إعلان منتج</span>
+                    </button>
+                    <button onclick="applyTemplate('quote')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-pink-500 hover:bg-pink-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-quote-right text-pink-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">اقتباس ملهم</span>
+                    </button>
+                    <button onclick="applyTemplate('story_hook')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-purple-500 hover:bg-purple-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-mobile-screen-button text-purple-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">ستوري جذاب</span>
+                    </button>
+                    <button onclick="applyTemplate('carousel')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-cyan-500 hover:bg-cyan-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-cyan-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-regular fa-images text-cyan-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">شرائح كاروسيل</span>
+                    </button>
+                    <button onclick="applyTemplate('educational')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-emerald-500 hover:bg-emerald-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-graduation-cap text-emerald-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">منشور تعليمي</span>
+                    </button>
+                    <button onclick="applyTemplate('luxury_brand')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-amber-600 hover:bg-amber-600/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-amber-600/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-crown text-amber-500 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">ماركة فاخرة</span>
+                    </button>
+                    <button onclick="applyTemplate('business_presentation')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-blue-600 hover:bg-blue-600/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-blue-600/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-chart-line text-blue-400 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">عرض تقديمي</span>
+                    </button>
+                    <button onclick="applyTemplate('food_photography')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-orange-500 hover:bg-orange-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-utensils text-orange-400 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">تصوير طعام</span>
+                    </button>
+                    <button onclick="applyTemplate('travel_post')" class="template-btn p-3 rounded-xl bg-slate-800/60 border border-slate-700 hover:border-teal-500 hover:bg-teal-500/10 transition group flex flex-col items-center gap-2">
+                        <div class="w-10 h-10 rounded-lg bg-teal-500/20 flex items-center justify-center mb-1">
+                            <i class="fa-solid fa-mountain-sun text-teal-400 text-xl group-hover:scale-110 transition"></i>
+                        </div>
+                        <span class="text-xs font-bold text-center">سفر ومغامرات</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Main Inputs Form -->
+            <div class="glass-card rounded-2xl p-6 animate-fade-in space-y-6" style="animation-delay: 0.1s;">
+                
+                <!-- Row 1: Platform & Design -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-layer-group ml-1 text-violet-400"></i> نوع المحتوى (المنصة)</label>
+                        <select id="inpPlatform" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Instagram Post">منشور إنستجرام (1:1)</option>
+                            <option value="Instagram Story">قصة إنستجرام (9:16)</option>
+                            <option value="Instagram Reel Cover">غلاف ريلز إنستجرام</option>
+                            <option value="Facebook Post">منشور فيسبوك (4:3)</option>
+                            <option value="YouTube Thumbnail">صورة يوتيوب (16:9)</option>
+                            <option value="YouTube Banner">بانر يوتيوب</option>
+                            <option value="LinkedIn Post">منشور لينكدإن</option>
+                            <option value="Twitter Post">منشور تويتر</option>
+                            <option value="TikTok Cover">غلاف تيك توك</option>
+                            <option value="Pinterest Pin">بينتريست بين</option>
+                            <option value="Blog Header">ترويسة مدونة</option>
+                            <option value="Product Packaging">تصميم تغليف منتج</option>
+                            <option value="Mobile App Screen">شاشة تطبيق جوال</option>
+                            <option value="Website Hero">ترويسة موقع ويب</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-paintbrush ml-1 text-violet-400"></i> أسلوب التصميم الفني</label>
+                        <select id="inpStyle" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Modern Flat">أسلوب مسطح حديث</option>
+                            <option value="Cinematic Realistic">سينمائي واقعي</option>
+                            <option value="3D Render Professional">ثلاثي الأبعاد احترافي</option>
+                            <option value="Neon Cyberpunk">نيون سايبر بانك</option>
+                            <option value="Minimalist Elegant">بسيط وأنيق</option>
+                            <option value="Luxury Gold">فاخر وذهبي</option>
+                            <option value="Watercolor Art">رسم مائي فني</option>
+                            <option value="Digital Painting">رسم رقمي</option>
+                            <option value="Abstract Geometric">هندسي مجرد</option>
+                            <option value="Vintage Retro">رجعي كلاسيكي</option>
+                            <option value="Anime Manga Style">أنمي ومونغا</option>
+                            <option value="Cartoon Illustration">كرتون توضيحي</option>
+                            <option value="Photorealistic">واقعي فوتوغرافي</option>
+                            <option value="Isometric Design">تصميم إيزومتريكي</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 2: Dimensions & Font -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-ruler-combined ml-1 text-violet-400"></i> نسبة الأبعاد</label>
+                        <select id="inpRatio" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="1:1">1:1 (مربع - إنستجرام)</option>
+                            <option value="9:16">9:16 (طولي - ستوريز)</option>
+                            <option value="16:9">16:9 (عريض - يوتيوب)</option>
+                            <option value="4:5">4:5 (بورتريه - إنستجرام)</option>
+                            <option value="3:2">3:2 (كلاسيكي)</option>
+                            <option value="2:3">2:3 (طولي)</option>
+                            <option value="5:4">5:4 (قياسي)</option>
+                            <option value="21:9">21:9 (سينمائي)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-font ml-1 text-violet-400"></i> الخط العربي المطلوب</label>
+                        <select id="inpFont" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Cairo Modern">Cairo (كايرو حديث)</option>
+                            <option value="Tajawal Clean">Tajawal (تجوال نظيف)</option>
+                            <option value="Noto Kufi Arabic">Noto Kufi (كوفي عصري)</option>
+                            <option value="IBM Plex Arabic">IBM Plex (احترافي)</option>
+                            <option value="Lateef Calligraphy">Lateef (خط عربي فني)</option>
+                            <option value="Amiri Quran">Amiri (للنص القرآني)</option>
+                            <option value="Almarai Bold">Almarai (عمراء عريض)</option>
+                            <option value="Lalezar">Lalezar (خط زخرفي)</option>
+                            <option value="Reem Kufi">Reem Kufi (كوفي متناسق)</option>
+                            <option value="Changa">Changa (عصري منظم)</option>
+                            <option value="Mirza">Mirza (خط ميرزا)</option>
+                            <option value="Markazi Text">Markazi (نص رسمي)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 3: Purpose & Colors -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-bullseye ml-1 text-violet-400"></i> الهدف الرئيسي من التصميم</label>
+                        <select id="inpPurpose" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Brand Building">بناء العلامة التجارية</option>
+                            <option value="Product Launch">إطلاق منتج جديد</option>
+                            <option value="Sales Promotion">ترويج مبيعات</option>
+                            <option value="Customer Engagement">جذب العملاء</option>
+                            <option value="Educational Content">محتوى تعليمي</option>
+                            <option value="Event Promotion">ترويج حدث</option>
+                            <option value="Newsletter Header">ترويسة نشرة إخبارية</option>
+                            <option value="Corporate Identity">هوية مؤسسية</option>
+                            <option value="Personal Branding">العلامة الشخصية</option>
+                            <option value="Social Cause">قضية اجتماعية</option>
+                            <option value="Recipe Sharing">وصفات طعام</option>
+                            <option value="Travel Inspiration">إلهام سفر</option>
+                            <option value="Fashion Showcase">عروض أزياء</option>
+                            <option value="Art Exhibition">معرض فني</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-palette ml-1 text-violet-400"></i> لوحة الألوان المطلوبة</label>
+                        <select id="inpPalette" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Brand Identity Colors">ألوان العلامة التجارية</option>
+                            <option value="Vibrant Energetic">حيوية وجذابة</option>
+                            <option value="Elegant Black Gold">أسود وذهبي (فاخر)</option>
+                            <option value="Soft Pastel">باستيل هادئ</option>
+                            <option value="Professional Blue">أزرق مهني</option>
+                            <option value="Nature Green">أخضر طبيعي</option>
+                            <option value="Romantic Pink">زهري رومانسي</option>
+                            <option value="Corporate Navy">بحري مؤسسي</option>
+                            <option value="Dark Mode Elegant">وضع مظلم أنيق</option>
+                            <option value="Sunset Gradient">تدرج غروب الشمس</option>
+                            <option value="Monochromatic">تدرج لوني واحد</option>
+                            <option value="Complementary Colors">ألوان متكاملة</option>
+                            <option value="Triadic Scheme">مخطط ثلاثي الألوان</option>
+                            <option value="Seasonal Theme">موضوع حسب الفصول</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 4: Elements & Mood -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-icons ml-1 text-violet-400"></i> العناصر المرئية الرئيسية</label>
+                        <select id="inpElements" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Product Focus">تركيز على المنتج الرئيسي</option>
+                            <option value="Professional Model">نموذج محترف</option>
+                            <option value="Abstract Geometric">أشكال هندسية مجرد</option>
+                            <option value="Modern Icons Badges">أيقونات وشارات عصرية</option>
+                            <option value="Natural Elements">عناصر طبيعية (نباتات، ماء)</option>
+                            <option value="Data Visualization">تصورات بيانات</option>
+                            <option value="Hand Drawn Illustrations">رسومات يدوية</option>
+                            <option value="3D Objects">أشياء ثلاثية الأبعاد</option>
+                            <option value="Text Art Typography">فن الخط والنص</option>
+                            <option value="Photo Montage">مونتاج صور</option>
+                            <option value="Digital Art Effects">تأثيرات فنية رقمية</option>
+                            <option value="Minimalist Icons">أيقونات بسيطة</option>
+                            <option value="Cultural Patterns">زخارف ثقافية</option>
+                            <option value="Futuristic UI Elements">عناصر واجهة مستقبلية</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-temperature-half ml-1 text-violet-400"></i> المزاج والجو المطلوب</label>
+                        <select id="inpMood" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Professional Corporate">مهني مؤسسي</option>
+                            <option value="Energetic Youthful">حيوي وشاب</option>
+                            <option value="Calm Minimalist">هادئ وبسيط</option>
+                            <option value="Urgent Action">عاجل للعمل</option>
+                            <option value="Creative Artistic">إبداعي فني</option>
+                            <option value="Luxurious Premium">فاخر ومتميز</option>
+                            <option value="Warm Friendly">دافئ وودود</option>
+                            <option value="Mysterious Intriguing">غامض وجذاب</option>
+                            <option value="Futuristic Tech">مستقبلي وتكنولوجي</option>
+                            <option value="Nostalgic Vintage">حنين ورجعي</option>
+                            <option value="Adventure Exploration">مغامرة واستكشاف</option>
+                            <option value="Romantic Dreamy">رومانسي وخيالي</option>
+                            <option value="Powerful Bold">قوي وجريء</option>
+                            <option value="Playful Fun">مرح وممتع</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 5: Tech & Character Type -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-microchip ml-1 text-violet-400"></i> الإعدادات التقنية المتقدمة</label>
+                        <select id="inpQuality" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Ultra HD 8K Resolution">دقة فائقة 8K</option>
+                            <option value="Professional Studio Lighting">إضاءة استوديو احترافية</option>
+                            <option value="Cinematic Color Grading">تدرج ألوان سينمائي</option>
+                            <option value="Hyperrealistic Details">تفاصيل واقعية مفرطة</option>
+                            <option value="Soft Diffused Lighting">إضاءة ناعمة منتشرة</option>
+                            <option value="Dramatic Contrast">تباين دراماتيكي</option>
+                            <option value="Golden Hour Lighting">إضاءة ساعة ذهبية</option>
+                            <option value="Moody Atmospheric">جو مزاجي</option>
+                            <option value="Crystal Clear Sharpness">وضوح وحدة عالية</option>
+                            <option value="Film Grain Texture">نسيج حبيبات فيلم</option>
+                            <option value="Bokeh Background">خلفية ضبابية فنية</option>
+                            <option value="HDR Dynamic Range">مدى ديناميكي عالي</option>
+                            <option value="Natural Daylight">إضاءة طبيعية نهارية</option>
+                            <option value="Neon Night Cityscape">مشاهد مدينة ليلية نيون</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-user-group ml-1 text-violet-400"></i> نوع الشخصية أو العنصر الرئيسي</label>
+                        <select id="inpCharacter" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="No Specific Character">بدون شخصية محددة</option>
+                            <option value="Professional Business Man">رجل أعمال محترف</option>
+                            <option value="Elegant Business Woman">سيدة أعمال أنيقة</option>
+                            <option value="Happy Diverse Family">عائلة متنوعة سعيدة</option>
+                            <option value="Creative Artist">فنان مبتكر</option>
+                            <option value="Tech Developer">مطور تكنولوجيا</option>
+                            <option value="Chef Cooking">طاهٍ في المطبخ</option>
+                            <option value="Fitness Athlete">رياضي لياقة بدنية</option>
+                            <option value="Doctor Healthcare">طبيب في المجال الصحي</option>
+                            <option value="Teacher Educator">معلم ومربٍ</option>
+                            <option value="Travel Explorer">مستكشف سفر</option>
+                            <option value="Fashion Model">عارض أزياء</option>
+                            <option value="Child Playing">طفل يلعب</option>
+                            <option value="Elderly Wisdom">شخص مسن حكيم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Row 6: Background & Custom Desc -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                     <div class="input-group">
+                        <label><i class="fa-solid fa-image ml-1 text-violet-400"></i> نوع الخلفية المطلوبة</label>
+                        <select id="inpBg" class="input-field w-full p-3">
+                            <option value="">بدون</option>
+                            <option value="Minimal White">خلفية بيضاء بسيطة</option>
+                            <option value="Elegant Gradient">تدرج لوني أنيق</option>
+                            <option value="Professional Office">مكتب احترافي</option>
+                            <option value="Abstract 3D Shapes">أشكال ثلاثية الأبعاد مجردة</option>
+                            <option value="Solid Brand Color">لون سادة للعلامة التجارية</option>
+                            <option value="Nature Landscape">منظر طبيعي</option>
+                            <option value="Urban Cityscape">مشهد حضري</option>
+                            <option value="Cozy Interior">ديكور داخلي دافئ</option>
+                            <option value="Dark Elegant">خلفية داكنة أنيقة</option>
+                            <option value="Geometric Pattern">نمط هندسي</option>
+                            <option value="Watercolor Background">خلفية رسم مائي</option>
+                            <option value="Marble Texture">نسيج رخامي</option>
+                            <option value="Bokeh Lights">أضواء ضبابية فنية</option>
+                            <option value="Digital Grid">شبكة رقمية</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fa-solid fa-pen-to-square ml-1 text-violet-400"></i> تفاصيل ووصف مخصص</label>
+                        <textarea id="inpCustom" class="input-field w-full p-3 h-24 resize-y" placeholder="أضف أي تفاصيل إضافية تريد تضمينها... مثلاً: ألوان محددة، مزاج معين، عناصر يجب تضمينها أو تجنبها، إلخ."></textarea>
+                    </div>
+                </div>
+
+                <hr class="border-white/10 my-4">
+
+                <!-- Row 7: TEXTS (Main & Sub) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Main Text -->
+                    <div class="bg-slate-800/40 p-4 rounded-xl border border-white/5 space-y-3">
+                        <div class="input-group">
+                            <label class="text-violet-400 flex items-center gap-1">
+                                <i class="fa-solid fa-heading ml-1"></i>
+                                <span>النص الرئيسي (العنوان)</span>
+                            </label>
+                            <input type="text" id="inpMainText" class="input-field w-full p-3" placeholder="العنوان الرئيسي الذي سيظهر في التصميم...">
+                        </div>
+                        <div class="input-group">
+                            <label>مكان النص الرئيسي</label>
+                            <select id="inpMainPos" class="input-field w-full p-2.5">
+                                <option value="">بدون</option>
+                                <option value="Center Dominant">وسط رئيسي</option>
+                                <option value="Top Center">أعلى الوسط</option>
+                                <option value="Top Right">أعلى اليمين</option>
+                                <option value="Top Left">أعلى اليسار</option>
+                                <option value="Bottom Center">أسفل الوسط</option>
+                                <option value="Integrated 3D Effect">مدمج مع تأثير 3D</option>
+                                <option value="Curved Text">نص منحني</option>
+                                <option value="Diagonal Placement">مائل قطريًا</option>
+                                <option value="Floating Overlay">Overlay عائم</option>
+                                <option value="Behind Subject">خلف العنصر الرئيسي</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sub Text -->
+                    <div class="bg-slate-800/40 p-4 rounded-xl border border-white/5 space-y-3">
+                        <div class="input-group">
+                            <label class="text-violet-400 flex items-center gap-1">
+                                <i class="fa-solid fa-paragraph ml-1"></i>
+                                <span>النص الثانوي (الشرح)</span>
+                            </label>
+                            <input type="text" id="inpSubText" class="input-field w-full p-3" placeholder="الشرح أو الوصف الثانوي...">
+                        </div>
+                        <div class="input-group">
+                            <label>مكان النص الثانوي</label>
+                            <select id="inpSubPos" class="input-field w-full p-2.5">
+                                <option value="">بدون</option>
+                                <option value="Below Main Text">أسفل النص الرئيسي</option>
+                                <option value="Bottom Center">أسفل التصميم</option>
+                                <option value="Bottom Right">أسفل اليمين</option>
+                                <option value="Bottom Left">أسفل اليسار</option>
+                                <option value="Top Badge">شارة علوية</option>
+                                <option value="Sidebar Annotation">تعليق جانبي</option>
+                                <option value="Watermark Style">نمط علامة مائية</option>
+                                <option value="Callout Bubble">فقاعة تعليق</option>
+                                <option value="Signature Style">نمط توقيع</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: OUTPUT & PREVIEW -->
+        <div class="lg:col-span-5 space-y-6">
+            
+            <!-- 1. Action Buttons -->
+            <div class="glass-card rounded-2xl p-4 animate-fade-in">
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button onclick="generateFullPrompt()" class="btn-glow bg-gradient-to-r from-violet-600 to-fuchsia-700 hover:from-violet-500 hover:to-fuchsia-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-violet-600/30 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i> توليد البرومبت الكامل
+                    </button>
+                    <button onclick="generateVariations()" class="btn-glow bg-gradient-to-r from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 text-white font-medium py-3 px-4 rounded-xl border border-slate-600 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-shuffle"></i> 3 إصدارات مختلفة
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="saveDesign()" class="btn-glow bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-emerald-600/30 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> حفظ التصميم
+                    </button>
+                    <button onclick="clearFields()" class="btn-glow bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold py-2.5 px-4 rounded-xl shadow-lg shadow-red-600/30 transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-trash"></i> مسح الكل
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Quick Preview (Live) - RTL Enabled -->
+            <div class="glass-card rounded-2xl p-5 animate-fade-in border-l-4 border-l-violet-500/70">
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-eye text-violet-400"></i> معاينة فورية
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs bg-violet-500/20 text-violet-300 px-2 py-0.5 rounded-full">جاهز</span>
+                        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                    </div>
+                </div>
+                <!-- RTL Preview Container -->
+                <div id="livePreview" class="preview-box p-4 text-sm text-slate-300 leading-relaxed" dir="rtl">
+                    <p class="text-center text-slate-500 py-8">أدخل تفاصيل التصميم لرؤية المعاينة الفورية...</p>
+                </div>
+                <div class="mt-3 text-xs text-slate-500 text-center bg-slate-800/30 p-2 rounded-lg">
+                    <i class="fa-solid fa-info-circle mr-1 text-blue-400"></i>
+                    يتم التحديث تلقائيًا مع كل تغيير في المدخلات
+                </div>
+            </div>
+
+            <!-- 3. Output Area -->
+            <div class="glass-card rounded-2xl p-5 animate-fade-in">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2 font-heading">
+                        <i class="fa-solid fa-file-code text-amber-400"></i> البرومبت النهائي المحسن
+                    </h3>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs bg-brand-accent/20 text-emerald-300 px-2 py-0.5 rounded-full">جاهز للنسخ</span>
+                    </div>
+                </div>
+                <textarea id="outputArea" readonly class="w-full h-64 bg-slate-900/70 border border-slate-700/50 rounded-xl p-4 font-mono text-sm text-emerald-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 resize-y transition-all mb-4 custom-scrollbar" dir="ltr" placeholder="سيظهر البرومبت النهائي هنا بعد الضغط على زر التوليد..."></textarea>
+                
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button onclick="copyOutput()" class="flex-1 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white py-3 rounded-xl font-bold transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2 shadow-lg shadow-emerald-600/30">
+                        <i class="fa-regular fa-copy"></i> نسخ البرومبت الكامل
+                    </button>
+                    <button onclick="copySummary()" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-900 py-3 rounded-xl font-bold transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2 shadow-lg shadow-amber-500/30">
+                        <i class="fa-solid fa-scissors"></i> نسخ النسخة المختصرة
+                    </button>
+                </div>
+                
+                <div class="mt-4 p-3 bg-slate-800/40 border border-dashed border-slate-600 rounded-lg text-xs text-slate-400">
+                    <i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i>
+                    هذا البرومبت متوافق مع جميع نماذج الذكاء الاصطناعي مثل Midjourney و DALL-E و Stable Diffusion
+                </div>
+            </div>
+
+            <!-- 4. Saved Designs List -->
+            <div class="glass-card rounded-2xl p-5 animate-fade-in">
+                <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-2">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-slate-400"></i>
+                        <h3 class="font-bold text-slate-300 font-heading">التصاميم المحفوظة</h3>
+                        <span class="text-xs bg-slate-700 text-slate-300 px-2 py-0.5 rounded-full">20 كحد أقصى</span>
+                    </div>
+                    <button onclick="clearAllSaved()" class="text-xs text-rose-400 hover:text-rose-300 transition flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i> مسح الكل
+                    </button>
+                </div>
+                <div id="savedList" class="space-y-2 max-h-60 overflow-y-auto custom-scrollbar pr-1">
+                    <div class="text-center text-slate-500 text-sm py-6">
+                        <div class="w-16 h-16 mx-auto mb-3 text-violet-500/50">
+                            <i class="fa-regular fa-folder-open text-3xl"></i>
+                        </div>
+                        <p class="font-medium">لم يتم حفظ أي تصميمات بعد</p>
+                        <p class="text-xs mt-1">سيتم حفظ التصاميم تلقائيًا عند النقر على زر "حفظ التصميم"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Tips & Help Section -->
+            <div class="glass-card rounded-2xl p-5 animate-fade-in">
+                <div class="flex items-center gap-2 mb-3">
+                    <div class="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-bold text-slate-300 font-heading">نصائح احترافية</h3>
+                </div>
+                <ul class="space-y-2 text-sm text-slate-300">
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 mt-1">•</span>
+                        <span>استخدم أوصافًا مفصلة للحصول على نتائج أفضل</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 mt-1">•</span>
+                        <span>اختر أسلوبًا فنيًا يناسب هدفك وجمهورك</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 mt-1">•</span>
+                        <span>النص العربي يظهر بشكل أفضل مع الخطوط المخصصة</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-emerald-400 mt-1">•</span>
+                        <span>الحفظ المحلي للتصاميم متاح - لا تقلق من فقدان عملك</span>
+                    </li>
+                </ul>
+                <div class="mt-4 p-3 bg-slate-800/40 border border-amber-500/20 rounded-lg text-xs text-amber-300">
+                    <i class="fa-solid fa-star text-amber-300 mr-1"></i>
+                    <strong class="text-amber-200">Hassan Star:</strong> صمم هذا الأداة باحترافية لتوفير أفضل النتائج لمستخدمي اللغة العربية
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 px-4 bg-slate-900/80 backdrop-blur-md border-t border-white/10">
+        <div class="max-w-7xl mx-auto text-center text-slate-400 text-sm">
+            <p class="mb-2">تم تصميم وتطوير هذا الأداة الاحترافية بواسطة <span class="text-violet-400 font-semibold">Hassan Star</span></p>
+            <p>© 2025 Promptati Pro. جميع الحقوق محفوظة. أداة متقدمة لتوليد برومبتات الذكاء الاصطناعي باللغة العربية.</p>
+            <div class="mt-3 flex justify-center gap-4 text-slate-500">
+                <a href="#" class="hover:text-violet-400 transition"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="hover:text-violet-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" class="hover:text-violet-400 transition"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="hover:text-violet-400 transition"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Toggle Functionality ---
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme preference or respect OS preference
+        const savedTheme = localStorage.getItem('promptati-theme');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+        if (savedTheme === 'light' || (!savedTheme && !prefersDarkScheme.matches)) {
+            document.body.setAttribute('data-theme', 'light');
+        } else {
+            document.body.setAttribute('data-theme', 'dark');
+        }
+
+        themeToggle.addEventListener('change', () => {
+            document.body.classList.add('theme-animate');
+            
+            setTimeout(() => {
+                if (themeToggle.checked) {
+                    document.body.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('promptati-theme', 'dark');
+                } else {
+                    document.body.setAttribute('data-theme', 'light');
+                    localStorage.setItem('promptati-theme', 'light');
+                }
+                
+                // Update preview and other elements
+                updateLivePreview();
+                document.body.classList.remove('theme-animate');
+            }, 300);
+        });
+
+        if (document.body.getAttribute('data-theme') === 'dark') {
+            themeToggle.checked = true;
+        }
+
+        // --- Data & State ---
+        const templates = {
+            flash_sale: { platform: "Instagram Story", style: "Modern Flat", mood: "Urgent Action", elements: "Modern Icons Badges", palette: "Vibrant Energetic", ratio: "9:16", quality: "Dramatic Contrast", mainText: "خصم 50% اليوم فقط!", subText: "لا تفوت الفرصة - اطلب الآن", mainPos: "Center Dominant", subPos: "Bottom Center" },
+            product_launch: { platform: "Instagram Post", style: "3D Render Professional", mood: "Professional Corporate", elements: "Product Focus", quality: "Ultra HD 8K Resolution", bg: "Elegant Gradient", ratio: "1:1", mainText: "المنتج الجديد كليًا", subText: "متاح الآن في المتاجر", mainPos: "Top Center", subPos: "Bottom Center", character: "No Specific Character" },
+            fb_post: { platform: "Facebook Post", style: "Minimalist Elegant", mood: "Warm Friendly", elements: "Natural Elements", palette: "Soft Pastel", ratio: "4:3", bg: "Minimal White", mainText: "شاركنا تجربتك", subText: "اكتب تعليقك في الأسفل", mainPos: "Center Dominant", subPos: "Below Main Text" },
+            ad_product: { platform: "Instagram Post", style: "Professional Studio Lighting", mood: "Luxurious Premium", bg: "Dark Elegant", palette: "Elegant Black Gold", ratio: "1:1", mainText: "عروض حصرية", subText: "لا تفوت هذه الفرصة", mainPos: "Center Dominant", subPos: "Bottom Center", quality: "Cinematic Color Grading" },
+            quote: { platform: "Instagram Post", style: "Minimalist Elegant", mood: "Calm Minimalist", bg: "Abstract 3D Shapes", font: "Lateef Calligraphy", ratio: "1:1", mainText: "النجاح هو مجموع الجهود الصغيرة", subText: "— مجهول", mainPos: "Center Dominant", subPos: "Below Main Text" },
+            story_hook: { platform: "Instagram Story", style: "Neon Cyberpunk", mood: "Energetic Youthful", bg: "Neon Night Cityscape", ratio: "9:16", mainText: "السر الذي لا تعرفه!", subText: "اسحب لأعلى لمعرفة المزيد", mainPos: "Center Dominant", subPos: "Bottom Center", elements: "Digital Art Effects" },
+            carousel: { platform: "Instagram Post", style: "Modern Flat", mood: "Educational Content", palette: "Professional Blue", elements: "Data Visualization", ratio: "1:1", mainText: "5 خطوات للنجاح", subText: "اسحب لرؤية جميع الخطوات", mainPos: "Top Center", subPos: "Bottom Center" },
+            educational: { platform: "LinkedIn Post", style: "Minimalist Elegant", mood: "Professional Corporate", bg: "Minimal White", ratio: "4:3", mainText: "استراتيجيات التسويق الناجحة", subText: "اقرأ المقال الكامل في الرابط", mainPos: "Top Center", subPos: "Bottom Center" },
+            luxury_brand: { platform: "Instagram Post", style: "Luxury Gold", mood: "Luxurious Premium", bg: "Marble Texture", palette: "Elegant Black Gold", ratio: "1:1", mainText: "التميز ليس خيارًا", subText: "بل ضرورة", mainPos: "Center Dominant", subPos: "Below Main Text", quality: "Crystal Clear Sharpness" },
+            business_presentation: { platform: "LinkedIn Post", style: "Professional Corporate", mood: "Professional Corporate", bg: "Professional Office", palette: "Corporate Navy", ratio: "4:3", mainText: "تقديم الاستراتيجية السنوية", subText: "2025 - الرؤية المستقبلية", mainPos: "Top Center", subPos: "Bottom Center", elements: "Data Visualization" },
+            food_photography: { platform: "Instagram Post", style: "Photorealistic", mood: "Warm Friendly", bg: "Cozy Interior", palette: "Nature Green", ratio: "1:1", mainText: "وصفة اليوم المميزة", subText: "المكونات والخطوات في البايو", mainPos: "Top Center", subPos: "Bottom Center", quality: "Golden Hour Lighting" },
+            travel_post: { platform: "Instagram Story", style: "Nature Landscape", mood: "Adventure Exploration", bg: "Nature Landscape", palette: "Sunset Gradient", ratio: "9:16", mainText: "اكتشف عجائب العالم", subText: "الرحلة تبدأ هنا", mainPos: "Center Dominant", subPos: "Bottom Center", character: "Travel Explorer" }
+        };
+
+        // --- Live Preview Logic (RTL) ---
+        function updateLivePreview() {
+            const platform = document.getElementById('inpPlatform').value;
+            const ratio = document.getElementById('inpRatio').value;
+            const style = document.getElementById('inpStyle').value;
+            const mainText = document.getElementById('inpMainText').value || "(لا يوجد نص رئيسي)";
+            const mainPos = document.getElementById('inpMainPos').value;
+            const subText = document.getElementById('inpSubText').value || "(لا يوجد نص ثانوي)";
+            const subPos = document.getElementById('inpSubPos').value;
+            const font = document.getElementById('inpFont').value;
+            const charType = document.getElementById('inpCharacter').value;
+            const mood = document.getElementById('inpMood').value;
+            const palette = document.getElementById('inpPalette').value;
+            const quality = document.getElementById('inpQuality').value;
+
+            // Building the summary HTML string in RTL
+            const summaryHTML = `
+                <div class="space-y-2">
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">المنصة:</span>
+                        <span class="font-medium text-white">${platform || "بدون"} ${ratio ? `<span class="text-slate-500">(${ratio})</span>` : ''}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">الأسلوب:</span>
+                        <span class="text-amber-300 font-medium">${style || "بدون"}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">المزاج:</span>
+                        <span class="text-emerald-300">${mood || "بدون"}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">النص الرئيسي:</span>
+                        <div>
+                            <span class="font-bold text-white block">${mainText}</span>
+                            <span class="text-xs text-slate-400">الخط: ${font || "بدون"} | المكان: ${mainPos || "بدون"}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">النص الثانوي:</span>
+                        <div>
+                            <span class="text-slate-300 block">${subText}</span>
+                            <span class="text-xs text-slate-400">المكان: ${subPos || "بدون"}</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">الجودة:</span>
+                        <span class="text-blue-300">${quality || "بدون"}</span>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-violet-400 min-w-[100px] font-medium">اللون:</span>
+                        <span class="text-pink-300">${palette || "بدون"}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('livePreview').innerHTML = summaryHTML;
+        }
+
+        // Attach Listeners for Live Preview
+        document.querySelectorAll('select, input, textarea').forEach(input => {
+            input.addEventListener('input', updateLivePreview);
+        });
+
+        // --- Template Logic ---
+        function applyTemplate(key) {
+            const t = templates[key];
+            if (!t) return;
+
+            // Flash animation effect
+            document.body.style.opacity = '0.9';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                
+                if(t.platform) document.getElementById('inpPlatform').value = t.platform;
+                if(t.style) document.getElementById('inpStyle').value = t.style;
+                if(t.ratio) document.getElementById('inpRatio').value = t.ratio;
+                if(t.mood) document.getElementById('inpMood').value = t.mood;
+                if(t.elements) document.getElementById('inpElements').value = t.elements;
+                if(t.bg) document.getElementById('inpBg').value = t.bg;
+                if(t.palette) document.getElementById('inpPalette').value = t.palette;
+                if(t.quality) document.getElementById('inpQuality').value = t.quality;
+                if(t.font) document.getElementById('inpFont').value = t.font;
+                if(t.character) document.getElementById('inpCharacter').value = t.character;
+                
+                document.getElementById('inpMainText').value = t.mainText || "";
+                document.getElementById('inpSubText').value = t.subText || "";
+                document.getElementById('inpMainPos').value = t.mainPos || "Center Dominant";
+                document.getElementById('inpSubPos').value = t.subPos || "Below Main Text";
+                
+                // Show success animation
+                const previewBox = document.getElementById('livePreview');
+                previewBox.classList.add('border-l-4', 'border-l-emerald-500', 'bg-emerald-500/10');
+                setTimeout(() => {
+                    previewBox.classList.remove('border-l-4', 'border-l-emerald-500', 'bg-emerald-500/10');
+                }, 2000);
+                
+                updateLivePreview();
+            }, 100);
+        }
+
+        // --- Generation Logic ---
+        function getFormData() {
+            return {
+                platform: document.getElementById('inpPlatform').value,
+                style: document.getElementById('inpStyle').value,
+                ratio: document.getElementById('inpRatio').value,
+                font: document.getElementById('inpFont').value,
+                purpose: document.getElementById('inpPurpose').value,
+                palette: document.getElementById('inpPalette').value,
+                elements: document.getElementById('inpElements').value,
+                mood: document.getElementById('inpMood').value,
+                quality: document.getElementById('inpQuality').value,
+                character: document.getElementById('inpCharacter').value,
+                bg: document.getElementById('inpBg').value,
+                custom: document.getElementById('inpCustom').value.trim(),
+                mainText: document.getElementById('inpMainText').value.trim(),
+                mainPos: document.getElementById('inpMainPos').value,
+                subText: document.getElementById('inpSubText').value.trim(),
+                subPos: document.getElementById('inpSubPos').value,
+            };
+        }
+
+        function generateFullPrompt() {
+            const d = getFormData();
+            
+            // Validate required fields
+            if (!d.mainText) {
+                alert('يرجى إدخال النص الرئيسي للتصميم');
+                document.getElementById('inpMainText').focus();
+                return;
+            }
+
+            // Create professional prompt
+            let prompt = `Act as an expert AI Art Director with 10+ years of experience in visual design and Arabic typography. Create a highly detailed image generation prompt for professional use.\n\n`;
+
+            if (d.platform || d.ratio) {
+                prompt += `**Project Specifications:**\n`;
+                if (d.platform) prompt += `• Platform & Format: ${d.platform}\n`;
+                if (d.ratio) prompt += `• Aspect Ratio: ${d.ratio}\n`;
+                if (d.purpose) prompt += `• Primary Objective: ${d.purpose}\n`;
+                if (d.style) prompt += `• Visual Style: ${d.style}\n`;
+                if (d.mood) prompt += `• Mood: ${d.mood}\n`;
+                if (d.quality) prompt += `• Technical Quality: ${d.quality}\n\n`;
+            }
+
+            prompt += `**Content Requirements:**\n`;
+            if (d.character) prompt += `• Main Subject/Character: ${d.character}\n`;
+            if (d.elements) prompt += `• Key Visual Elements: ${d.elements}\n`;
+            if (d.bg) prompt += `• Background Environment: ${d.bg}\n`;
+            if (d.palette) prompt += `• Color Strategy: ${d.palette}\n\n`;
+
+            prompt += `**Typography & Text (Arabic):**\n`;
+            prompt += `• Primary Headline: "${d.mainText}"\n`;
+            if (d.font) prompt += `  - Font Family: ${d.font}\n`;
+            if (d.mainPos) prompt += `  - Placement: ${d.mainPos}\n`;
+            prompt += `  - Styling: Bold, legible, properly connected Arabic characters\n`;
+            
+            if (d.subText) {
+                prompt += `• Secondary Text: "${d.subText}"\n`;
+                if (d.subPos) prompt += `  - Placement: ${d.subPos}\n`;
+                prompt += `  - Styling: Clean, readable Arabic script\n`;
+            }
+
+            if (d.custom) {
+                prompt += `\n**Additional Client Requirements:**\n`;
+                prompt += `• ${d.custom.replace(/\n/g, '\n• ')}\n`;
+            }
+
+            prompt += `\n**Technical Execution Guidelines:**\n`;
+            prompt += `• Ensure perfect Arabic text rendering with proper character connections\n`;
+            prompt += `• Maintain visual hierarchy with text as focal point\n`;
+            prompt += `• Apply professional lighting and composition principles\n`;
+            prompt += `• Optimize for the specified platform dimensions and viewing context\n`;
+            prompt += `• Include subtle brand elements if appropriate for the purpose\n\n`;
+
+            prompt += `**Final Output Format:**\n`;
+            prompt += `Generate a single, comprehensive image generation prompt optimized for all major AI image generation platforms (Midjourney, DALL-E 3, Stable Diffusion) with perfect Arabic text support.`;
+
+            // Set the output with animation
+            const outputArea = document.getElementById('outputArea');
+            outputArea.value = prompt;
+            
+            // Show animation
+            outputArea.classList.add('border', 'border-emerald-500/50', 'bg-emerald-500/5');
+            setTimeout(() => {
+                outputArea.classList.remove('border', 'border-emerald-500/50', 'bg-emerald-500/5');
+            }, 2000);
+            
+            // Scroll to output
+            outputArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function generateVariations() {
+             const d = getFormData();
+             if (!d.mainText) {
+                 alert('يرجى إدخال النص الرئيسي أولاً');
+                 document.getElementById('inpMainText').focus();
+                 return;
+             }
+
+             const prompt = `As an expert AI Art Director, generate 3 distinct, professional variations of the following design concept. Each variation should maintain the core message but explore different visual approaches.\n\n**Core Concept:**\n• Platform: ${d.platform || "Any Platform"}\n• Main Message: "${d.mainText}"\n• Style Direction: ${d.style || "Professional"}\n• Mood: ${d.mood || "Engaging"}\n\n**Variation Requirements:**\n\n**Variation 1 - Minimalist Approach:**\nFocus on clean design, ample white space, subtle typography, and essential elements only. Perfect for professional audiences and clarity.\n\n**Variation 2 - Dynamic & Energetic:**\nEmphasize ${d.mood || "engaging"} energy with bold colors, dynamic compositions, and engaging visual elements. Great for social media engagement and younger audiences.\n\n**Variation 3 - Premium & Luxurious:**\nCreate a high-end feel with sophisticated ${d.palette || "brand"} color scheme, elegant typography, and premium visual treatments. Ideal for luxury brands and high-value products.\n\n**Additional Guidelines:**\n• All variations must include perfect Arabic text rendering\n• Maintain brand consistency across all versions\n• Optimize each design for its specific platform\n• Include detailed technical specifications for AI image generation\n\nProvide each variation as a complete, ready-to-use prompt in a separate code block.`;
+
+             document.getElementById('outputArea').value = prompt;
+             
+             // Show animation
+             const outputArea = document.getElementById('outputArea');
+             outputArea.classList.add('border', 'border-amber-500/50', 'bg-amber-500/5');
+             setTimeout(() => {
+                 outputArea.classList.remove('border', 'border-amber-500/50', 'bg-amber-500/5');
+             }, 2000);
+             
+             outputArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Utilities ---
+        function clearFields() {
+            if (confirm('هل أنت متأكد من مسح جميع الحقول؟ سيتم فقدان جميع المدخلات الحالية.')) {
+                document.querySelectorAll('input, textarea').forEach(el => {
+                    if (el.id !== 'inpCustom') el.value = '';
+                });
+                document.querySelectorAll('select').forEach(el => {
+                    el.selectedIndex = 0;
+                });
+                
+                updateLivePreview();
+                
+                // Show animation
+                document.getElementById('livePreview').classList.add('border-l-4', 'border-l-rose-500', 'bg-rose-500/10');
+                setTimeout(() => {
+                    document.getElementById('livePreview').classList.remove('border-l-4', 'border-l-rose-500', 'bg-rose-500/10');
+                }, 2000);
+            }
+        }
+
+        function copyOutput() {
+            const el = document.getElementById('outputArea');
+            if (!el.value.trim()) {
+                alert('لا يوجد برومبت لتتم عملية النسخ. يرجى توليد البرومبت أولاً.');
+                return;
+            }
+            
+            el.select();
+            document.execCommand('copy');
+            
+            // Show success feedback
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i>تم النسخ!';
+            btn.classList.add('bg-emerald-700');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.remove('bg-emerald-700');
+            }, 2000);
+            
+            // Success animation
+            el.classList.add('border-2', 'border-emerald-500', 'ring-2', 'ring-emerald-500/30');
+            setTimeout(() => {
+                el.classList.remove('border-2', 'border-emerald-500', 'ring-2', 'ring-emerald-500/30');
+            }, 1000);
+        }
+
+        function copySummary() {
+             const d = getFormData();
+             if (!d.mainText) {
+                 alert('يرجى إدخال النص الرئيسي أولاً');
+                 return;
+             }
+             
+             const summary = `Promptati Pro | ${d.platform || "Any Platform"} | ${d.style || "Professional"} | "${d.mainText}" | ${new Date().toLocaleDateString('ar-EG')}`;
+             navigator.clipboard.writeText(summary);
+             
+             // Show success feedback
+             const btn = event.currentTarget;
+             const originalText = btn.innerHTML;
+             btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i>تم النسخ!';
+             btn.classList.add('bg-amber-700');
+             
+             setTimeout(() => {
+                 btn.innerHTML = originalText;
+                 btn.classList.remove('bg-amber-700');
+             }, 2000);
+        }
+
+        // --- Save & Load Logic (LocalStorage) ---
+        function saveDesign() {
+            const d = getFormData();
+            if (!d.mainText) {
+                alert('يرجى إدخال النص الرئيسي قبل الحفظ');
+                document.getElementById('inpMainText').focus();
+                return;
+            }
+
+            const designName = d.mainText.length > 20 ? d.mainText.substring(0, 20) + '...' : d.mainText;
+            
+            const savedItem = {
+                id: Date.now(),
+                name: designName,
+                 d,
+                timestamp: new Date().toLocaleString('ar-EG', { 
+                    year: 'numeric', 
+                    month: '2-digit', 
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+
+            let designs = JSON.parse(localStorage.getItem('promptati_designs') || "[]");
+            
+            // Check if design with same main text exists
+            const existingIndex = designs.findIndex(item => item.data.mainText === d.mainText);
+            if (existingIndex !== -1) {
+                designs[existingIndex] = savedItem;
+            } else {
+                designs.unshift(savedItem);
+            }
+            
+            if(designs.length > 20) designs = designs.slice(0, 20);
+            
+            localStorage.setItem('promptati_designs', JSON.stringify(designs));
+            renderSavedDesigns();
+            
+            // Success animation
+            document.getElementById('savedList').classList.add('animate-pulse');
+            setTimeout(() => {
+                document.getElementById('savedList').classList.remove('animate-pulse');
+            }, 500);
+            
+            // Show success toast
+            showToast('تم حفظ التصميم بنجاح!', 'success');
+        }
+
+        function renderSavedDesigns() {
+            const container = document.getElementById('savedList');
+            const designs = JSON.parse(localStorage.getItem('promptati_designs') || "[]");
+            
+            if(designs.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-slate-500 text-sm py-6">
+                        <div class="w-16 h-16 mx-auto mb-3 text-violet-500/50">
+                            <i class="fa-regular fa-folder-open text-3xl"></i>
+                        </div>
+                        <p class="font-medium">لم يتم حفظ أي تصميمات بعد</p>
+                        <p class="text-xs mt-1">سيتم حفظ التصاميم تلقائيًا عند النقر على زر "حفظ التصميم"</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+            designs.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center bg-slate-800/50 p-3 rounded-lg border border-slate-700/50 hover:bg-slate-700/30 transition-all cursor-pointer group';
+                div.innerHTML = `
+                    <div onclick='loadDesign(${JSON.stringify(item.data)})' class="flex-1 min-w-0 mr-2">
+                        <div class="font-bold text-sm text-white group-hover:text-brand-400 transition truncate">${item.name}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">
+                            <span class="flex items-center gap-2">
+                                <span><i class="fa-solid fa-layer-group text-slate-500"></i> ${item.data.platform || "بدون"}</span>
+                                <span><i class="fa-solid fa-palette text-slate-500"></i> ${item.data.style || "بدون"}</span>
+                            </span>
+                        </div>
+                        <div class="text-[10px] text-slate-500 mt-1">${item.timestamp}</div>
+                    </div>
+                    <button onclick="deleteDesign(${item.id})" class="text-slate-500 hover:text-rose-500 px-2 transition-all opacity-0 group-hover:opacity-100">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function loadDesign(data) {
+            // Fade animation
+            document.body.style.opacity = '0.85';
+            
+            setTimeout(() => {
+                document.getElementById('inpPlatform').value = data.platform || '';
+                document.getElementById('inpStyle').value = data.style || '';
+                document.getElementById('inpRatio').value = data.ratio || '';
+                document.getElementById('inpFont').value = data.font || '';
+                document.getElementById('inpPurpose').value = data.purpose || '';
+                document.getElementById('inpPalette').value = data.palette || '';
+                document.getElementById('inpElements').value = data.elements || '';
+                document.getElementById('inpMood').value = data.mood || '';
+                document.getElementById('inpQuality').value = data.quality || '';
+                document.getElementById('inpCharacter').value = data.character || '';
+                document.getElementById('inpBg').value = data.bg || '';
+                document.getElementById('inpCustom').value = data.custom || '';
+                document.getElementById('inpMainText').value = data.mainText || '';
+                document.getElementById('inpMainPos').value = data.mainPos || '';
+                document.getElementById('inpSubText').value = data.subText || '';
+                document.getElementById('inpSubPos').value = data.subPos || '';
+                
+                document.body.style.opacity = '1';
+                updateLivePreview();
+                
+                // Success animation
+                document.getElementById('livePreview').classList.add('border-l-4', 'border-l-blue-500', 'bg-blue-500/10');
+                setTimeout(() => {
+                    document.getElementById('livePreview').classList.remove('border-l-4', 'border-l-blue-500', 'bg-blue-500/10');
+                }, 2000);
+            }, 150);
+        }
+
+        function deleteDesign(id) {
+            if (confirm('هل أنت متأكد من حذف هذا التصميم؟')) {
+                let designs = JSON.parse(localStorage.getItem('promptati_designs') || "[]");
+                designs = designs.filter(d => d.id !== id);
+                localStorage.setItem('promptati_designs', JSON.stringify(designs));
+                renderSavedDesigns();
+                showToast('تم حذف التصميم بنجاح', 'info');
+            }
+        }
+
+        function clearAllSaved() {
+            if (confirm('هل أنت متأكد من مسح جميع التصاميم المحفوظة؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                localStorage.removeItem('promptati_designs');
+                renderSavedDesigns();
+                showToast('تم مسح جميع التصاميم المحفوظة', 'warning');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            // Create toast element
+            const toast = document.createElement('div');
+            toast.className = `fixed bottom-4 right-4 p-4 rounded-xl shadow-lg z-50 transform transition-all animate-fade-in max-w-md ${
+                type === 'success' ? 'bg-emerald-600/90 border border-emerald-500/50' :
+                type === 'warning' ? 'bg-amber-600/90 border border-amber-500/50' :
+                type === 'info' ? 'bg-blue-600/90 border border-blue-500/50' :
+                'bg-slate-800/90 border border-slate-700'
+            }`;
+            
+            const iconMap = {
+                'success': 'fa-check-circle text-emerald-300',
+                'warning': 'fa-exclamation-triangle text-amber-300',
+                'info': 'fa-info-circle text-blue-300',
+                'error': 'fa-exclamation-circle text-rose-400'
+            };
+            
+            toast.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <div class="text-2xl ${iconMap[type] || 'text-slate-400'}">
+                        <i class="fa-solid ${iconMap[type] ? iconMap[type].split(' ')[0] : 'fa-bell'}"></i>
+                    </div>
+                    <div class="text-white font-medium">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    document.body.removeChild(toast);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize
+        renderSavedDesigns();
+        updateLivePreview();
+
+        // Auto update preview every 2 seconds for textarea
+        setInterval(() => {
+            const customDesc = document.getElementById('inpCustom');
+            if (customDesc === document.activeElement) {
+                updateLivePreview();
+            }
+        }, 2000);
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                saveDesign();
+            }
+            if (e.ctrlKey && e.key === 'g') {
+                e.preventDefault();
+                generateFullPrompt();
+            }
+            if (e.ctrlKey && e.key === 'v') {
+                e.preventDefault();
+                generateVariations();
+            }
+        });
+
+        console.log('Promptati Pro by Hassan Star - Loaded successfully');
+    </script>
+</body>
+</html>
